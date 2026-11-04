@@ -1,7 +1,6 @@
-from player_subsystems_and_data.player_skill_system.skills.skill import Skill
-from player_subsystems_and_data.player_skill_system.skills.skill_tree_template import SkillTreeTemplate
-
 from game_files.entities.player import Player
+from game_files.player_subsystems_and_data.player_skill_system.skills.skill import Skill
+from game_files.player_subsystems_and_data.player_skill_system.skills.skill_tree_template import SkillTreeTemplate
 
 
 class BardSkillTree(SkillTreeTemplate):

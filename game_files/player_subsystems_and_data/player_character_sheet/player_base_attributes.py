@@ -1,47 +1,49 @@
-from abc import ABC, abstractmethod
+from dataclasses import dataclass, fields
 
 
-class CharacterSheet(ABC):
-    @abstractmethod
+@dataclass
+class CharacterSheet:
     def see_player_attributes(self) -> None:
-        pass
-
-    @abstractmethod
-    def change_attributes(self, points_to_add: int, stat_to_change: str) -> None:
-        pass
-
-
-class PlayerBaseAttributes(CharacterSheet):
-    def __init__(self) -> None:
-        self.strength = 0
-        self.magic = 0
-        self.endurance = 0
-        self.intelligence = 0
-        self.perception = 0
-        self.dexterity = 0
-
-    def see_player_attributes(self) -> None:
-        print(f"""{self.strength}\n
-            f"{self.magic}\n
-            f"{self.endurance}\n
-            f"{self.intelligence}\n
-            f"{self.perception}\n
-            f"{self.dexterity}\n""")
+        for player_parameter in fields(self):
+            parameter_value = getattr(self, player_parameter.name)
+            print(f"{player_parameter.name}: {parameter_value}")
 
     def change_attributes(self, points_to_add: int, stat_to_change: str) -> None:
-        match stat_to_change:
-            case "strength":
-                self.strength += points_to_add
-            case "magic":
-                self.magic += points_to_add
-            case "endurance":
-                self.endurance += points_to_add
-            case "intelligence":
-                self.intelligence += points_to_add
-            case "perception":
-                self.perception += points_to_add
-            case "dexterity":
-                self.dexterity += points_to_add
-            case _:
-                print("No such attribute, try again")
+        for player_parameter in fields(self):
+            parameter_value = getattr(self, player_parameter.name)
+            if player_parameter.name == stat_to_change:
+                player_parameter = setattr(self, player_parameter.name, parameter_value + points_to_add)
                 return
+            raise ValueError
+
+
+@dataclass
+class PlayerBaseAttributes(CharacterSheet):
+    strength: int = 0
+    magic: int = 0
+    endurance: int = 0
+    intelligence: int = 0
+    perception: int = 0
+    dexterity: int = 0
+
+
+@dataclass
+class PlayerAbilities(CharacterSheet):
+    one_handed_weapons: int = 0
+    two_handed_weapons: int = 0
+    long_range_weapons: int = 0
+    bombs: int = 0
+
+    brawl: int = 0
+    dodge: int = 0
+    stealth: int = 0
+    healing: int = 0
+    concentration: int = 0
+    analysis: int = 0
+    lockpicking: int = 0
+    crafring: int = 0
+
+    charisma: int = 0
+    intimidation: int = 0
+    manipulation: int = 0
+    barter: int = 0

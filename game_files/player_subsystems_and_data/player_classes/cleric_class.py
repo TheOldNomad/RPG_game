@@ -1,8 +1,9 @@
 import random
 
-from player_subsystems_and_data.player_skill_system.skills.cleric_skills.cleric_skill_tree import ClericSkillTree
-
 from game_files.entities.player import Player
+from game_files.player_subsystems_and_data.player_skill_system.skills.cleric_skills.cleric_skill_tree import (
+    ClericSkillTree,
+)
 
 
 class ClericPlayer(Player):
