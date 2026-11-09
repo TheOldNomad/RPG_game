@@ -6,7 +6,7 @@ from game_files.player_subsystems_and_data.player_skill_system.skills.mage_skill
 
 class MagePlayer(Player):
     def __init__(self, given_name: str) -> None:
-        super().__init__(given_name, "Mage")
+        super().__init__(given_name, "Mage", skill_module_name="mage_skill_module")
         self.health_points = 45
         self.minimal_damage = 40
         self.maximal_damage = 80

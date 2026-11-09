@@ -8,7 +8,7 @@ from game_files.player_subsystems_and_data.player_skill_system.skills.cleric_ski
 
 class ClericPlayer(Player):
     def __init__(self, given_name: str) -> None:
-        super().__init__(given_name, "Cleric")
+        super().__init__(given_name, "Cleric", skill_module_name="cleric_skill_module")
         self.health_points = 40
         self.minimal_damage = 30
         self.maximal_damage = 60

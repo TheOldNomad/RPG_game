@@ -8,7 +8,7 @@ from game_files.player_subsystems_and_data.player_skill_system.skills.thief_skil
 
 class ThiefPlayer(Player):
     def __init__(self, given_name: str) -> None:
-        super().__init__(given_name, "Thief")
+        super().__init__(given_name, "Thief", skill_module_name="thief_skill_module")
         self.health_points = 50
         self.minimal_damage = 35
         self.maximal_damage = 75

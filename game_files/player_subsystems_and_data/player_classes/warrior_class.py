@@ -8,7 +8,7 @@ from game_files.player_subsystems_and_data.player_skill_system.skills.warrior_sk
 
 class WarriorPlayer(Player):
     def __init__(self, given_name: str) -> None:
-        super().__init__(given_name, "Warrior")
+        super().__init__(given_name, "Warrior", skill_module_name="warrior_skill_module")
         self.health_points = 60
         self.minimal_damage = 45
         self.maximal_damage = 90

@@ -6,7 +6,7 @@ from game_files.player_subsystems_and_data.player_skill_system.skills.bard_skill
 
 class BardPlayer(Player):
     def __init__(self, given_name: str) -> None:
-        super().__init__(given_name, "Bard")
+        super().__init__(given_name, "Bard", skill_module_name="cleric_skill_module")
         self.health_points = 60
         self.minimal_damage = 45
         self.maximal_damage = 90

@@ -23,7 +23,7 @@ class Player(DamageDealingEntity):
     acquired_skills: list[Skill]
     acquired_perk: Perk | None
 
-    def __init__(self, given_name: str, given_rpg_class: str):
+    def __init__(self, given_name: str, given_rpg_class: str, skill_module_name: str):
         from game_files.player_subsystems_and_data.player_skill_system.skills.skill_tree_template import (
             SkillTreeTemplate,
         )
@@ -44,7 +44,7 @@ class Player(DamageDealingEntity):
         self.inventory = Inventory()
         self.attributes = PlayerBaseAttributes()
         self.abilities = PlayerAbilities()
-        self.skill_tree = SkillTreeTemplate()
+        self.skill_tree = SkillTreeTemplate(skill_module_name)
 
     def see_player_state(self) -> None:
         print(

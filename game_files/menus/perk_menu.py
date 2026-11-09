@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from game_files.player_subsystems_and_data.player_skill_system.character_perks import perk_menu_and_list_mediator
 from game_files.player_subsystems_and_data.player_skill_system.character_perks.perk import Perk
 
 if TYPE_CHECKING:
@@ -11,9 +10,9 @@ if TYPE_CHECKING:
 
 
 def acquire_perk(player_character: Player, perk_list: PerkList) -> None:
-    perk_menu_and_list_mediator.view_all_perks(perk_list)
+    perk_list.view_perk_list()
     perk_index = int(input("Please, choose a perk"))
-    current_perk = perk_menu_and_list_mediator.select_perk(perk_list, perk_index)
+    current_perk = perk_list.choose_perk(perk_index)
     user_input = input(f"""You have selected a {current_perk} What do you want to do next?
         1 - acquire the perk
         2 - see the perk's description
@@ -27,11 +26,11 @@ def acquire_perk(player_character: Player, perk_list: PerkList) -> None:
             if not isinstance(current_perk, Perk):
                 print("Cannot use this item, try again, chief")
                 return
-            perk_menu_and_list_mediator.acquire_selected_perk(perk_list, current_perk, player_character)
+            perk_list.acquire_perk(player_character, current_perk)
         case "2":
             if not isinstance(current_perk, Perk):
                 print("Cannot use this item, try again, chief")
                 return
-            perk_menu_and_list_mediator.see_perk_description(perk_list, current_perk)
+            perk_list.see_perk_description(current_perk)
         case "3":
             return
