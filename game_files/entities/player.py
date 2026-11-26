@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING
+
+import yaml
 
 from game_files.entities.damage_dealing_entity import DamageDealingEntity
 from game_files.inventories.player_inventory import Inventory
@@ -11,7 +14,7 @@ from game_files.player_subsystems_and_data.player_character_sheet.player_base_at
 )
 
 if TYPE_CHECKING:
-    from game_files.menus import skill_tree_menu
+    from game_files.menus import player_stat_change_menu, skill_tree_menu
     from game_files.player_subsystems_and_data.player_skill_system.character_perks.perk import Perk
     from game_files.player_subsystems_and_data.player_skill_system.skills.skill import Skill
 
@@ -60,6 +63,7 @@ class Player(DamageDealingEntity):
 
     def change_stats(self) -> None:
         self.stat_change_points += 3
+        player_stat_change_menu.change_player_stats(self.abilities, self.stat_change_points)
 
     def level_up(self) -> None:
         self.current_level += 1
@@ -67,8 +71,5 @@ class Player(DamageDealingEntity):
         self.maximal_damage += 5
         if self.current_level / 2:
             skill_tree_menu.pick_new_skill(self)
-
-
-# убрать skill_tree_menu, добавить вызов метода level_up у дочерних классов через super.init, с вызовом релевантного skill_tree_menu
-# if self.current_level / 2:
-# skill_tree_menu.pick_new_skill()
+        if self.current_level / 4:
+            self.change_stats()

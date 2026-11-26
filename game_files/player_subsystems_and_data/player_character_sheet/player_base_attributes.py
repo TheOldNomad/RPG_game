@@ -1,4 +1,4 @@
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, field, fields
 
 
 @dataclass
@@ -19,31 +19,38 @@ class CharacterSheet:
 
 @dataclass
 class PlayerBaseAttributes(CharacterSheet):
-    strength: int = 0
-    magic: int = 0
-    endurance: int = 0
-    intelligence: int = 0
-    perception: int = 0
-    dexterity: int = 0
+    strength: int = field(
+        default=1,
+        metadata={
+            "description": "affects two-handed and one-handed weapons, brawl and intimidation",
+            "min": 1,
+            "max": 20,
+        },
+    )
+    magic: int = field(default=1, metadata={"description": "affects long-range weapons, healing; "})
+    endurance: int = field(default=1, metadata={"description": "affects "})
+    intelligence: int = field(default=1, metadata={"description": "affects healing, analysis, "})
+    perception: int = field(default=1, metadata={"description": "affects long-range weapons, "})
+    dexterity: int = field(default=1, metadata={"description": "affects: bombs, dodge, stealth and lockpicking"})
 
 
 @dataclass
 class PlayerAbilities(CharacterSheet):
-    one_handed_weapons: int = 0
-    two_handed_weapons: int = 0
-    long_range_weapons: int = 0
-    bombs: int = 0
+    one_handed_weapons: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    two_handed_weapons: int = field(default=1, metadata={"description": "affects", "min": 1, "max": 100})
+    long_range_weapons: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    bombs: int = field(default=1, metadata={"description": "affects", "min": 1, "max": 100})
 
-    brawl: int = 0
-    dodge: int = 0
-    stealth: int = 0
-    healing: int = 0
-    concentration: int = 0
-    analysis: int = 0
-    lockpicking: int = 0
-    crafring: int = 0
+    brawl: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    dodge: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    stealth: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    healing: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    concentration: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    analysis: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    lockpicking: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    crafring: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
 
-    charisma: int = 0
-    intimidation: int = 0
-    manipulation: int = 0
-    barter: int = 0
+    charisma: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    intimidation: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    manipulation: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})
+    barter: int = field(default=1, metadata={"description": "affects ", "min": 1, "max": 100})

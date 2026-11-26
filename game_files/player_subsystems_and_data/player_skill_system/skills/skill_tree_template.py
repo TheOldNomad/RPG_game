@@ -19,7 +19,6 @@ class SkillTreeTemplate:
 
     @staticmethod
     def _load_skills(file_path: Path) -> list[Skill]:
-        print(file_path, file_path.exists())
         with Path.open(file_path, encoding="utf-8") as file:
             raw_skills = yaml.safe_load(file)
         return [Skill(**skill_data) for skill_data in raw_skills]
